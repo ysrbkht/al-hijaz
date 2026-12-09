@@ -1022,7 +1022,51 @@ html[dir="ltr"] .ql a::before { content: "\f105"; }
 /* Vision & mission, closing message */
 .c2 { grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 700px) { .c2 { grid-template-columns: 1fr; } }
-.ab2 { max-width: 860px; margin: 22px auto 0; text-align: center; }
 .msg { margin-top: 22px; }
 .msg p { line-height: 2; }
 .msg .sig { margin-top: 18px; font-weight: 700; }
+
+
+/* Organised note block (About section) */
+.note {
+  position: relative;
+  max-width: 860px;
+  margin: 26px auto 0;
+  padding: 22px 26px;
+  background: var(--s);
+  border: 1px solid var(--ln);
+  border-inline-start: 4px solid var(--a);
+  border-radius: 18px;
+  box-shadow: var(--sh-sm);
+}
+.note p { margin: 0; color: var(--m); line-height: 2; text-align: start; }
+
+
+/* Harmonised header: one row on desktop, with fewer links */
+.bar { flex-wrap: nowrap; min-height: 76px; padding-block: 8px; }
+nav { gap: 4px; }
+nav a { font-size: 0.92rem; padding: 9px 14px; }
+nav a.cta { margin-inline-start: 10px; padding: 9px 22px; }
+@media (min-width: 1181px) and (max-width: 1320px) {
+  nav a { font-size: 0.86rem; padding: 9px 10px; }
+  nav a.cta { padding: 9px 16px; }
+}
+
+
+/* English layout: keep the brand, nav and controls from overlapping */
+html[lang="en"] .bar { gap: 10px; }
+html[lang="en"] .bn { min-width: 0; }
+html[lang="en"] .bn b { font-size: 1.02rem; }
+html[lang="en"] .bn small { font-size: 0.72rem; }
+html[lang="en"] .brand img { width: 44px; height: 44px; }
+html[lang="en"] nav { flex: 1 1 auto; min-width: 0; justify-content: flex-end; }
+html[lang="en"] nav a { font-size: 0.8rem; padding: 8px 8px; }
+html[lang="en"] nav a.cta { padding: 8px 14px; margin-inline-start: 4px; }
+html[lang="en"] .ctl { gap: 8px; }
+html[lang="en"] #lgb { padding: 0 12px; }
+html[lang="en"] .h1-a { font-size: clamp(2.6rem, 5.4vw, 4.2rem); }
+html[lang="en"] .h1-b { font-size: clamp(1.4rem, 2.8vw, 2.2rem); }
+@media (min-width: 1181px) and (max-width: 1400px) {
+  html[lang="en"] .bn small { display: none; }
+  html[lang="en"] nav a { font-size: 0.76rem; padding: 7px 6px; }
+}
