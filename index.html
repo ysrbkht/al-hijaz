@@ -194,14 +194,17 @@ try {
 </section>
 
 <section id="online" class="dk">
-  <div class="wrap sp">
-    <div>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><i class="fa-solid fa-globe"></i></span>
       <h2 class="sh" data-t="on_t">التدريس عن بعد (عبر الشبكة)</h2>
-      <p data-t="on_p">صفوف عن بعد فعّالة في دول عدة، وتتوفر الصفوف على مدار الساعة. الدول:</p>
-      <div class="chips" id="countries"></div>
+      <p class="lead" data-t="on_p">صفوف عن بعد فعّالة في دول عدة، وتتوفر الصفوف على مدار الساعة. الدول:</p>
     </div>
-    <div class="mp">
-      <img src="assets/poster-online.jpg" alt="Online Classes Poster" loading="lazy" id="onlinePoster">
+    <div class="sp">
+      <div class="ctry" id="countries"></div>
+      <div class="mp">
+        <img src="assets/poster-online.jpg" alt="Online Classes Poster" loading="lazy" id="onlinePoster">
+      </div>
     </div>
   </div>
 </section>
@@ -435,7 +438,7 @@ const T = {
     lvb: ["Introductory", "Beginner", "Intermediate", "Advanced", "Complete", "Conversation"],
     on_t: "التدريس عن بعد (عبر الشبكة)",
     on_p: "صفوف عن بعد فعّالة في دول عدة، وتتوفر الصفوف على مدار الساعة. الدول:",
-    co: ["أمريكا", "ألمانيا", "السعودية", "دبي", "السويد", "باكستان", "قطر"],
+    co: ["أمريكا", "ألمانيا", "السعودية", "دبي", "السويد", "باكستان", "قطر", "تركيا"],
     ga_t: "الإعلانات",
     ga_p: "آخر إعلانات المعهد والصفوف الجديدة.",
     zoom: "عرض الإعلان",
@@ -493,7 +496,7 @@ const T = {
     lvb: ["تمهیدی", "مبتدی", "متوسط", "پیشرفته", "کامل", "مکالمه"],
     on_t: "درس‌های آنلاین",
     on_p: "خدمات آنلاین فعال در کشورهای زیر؛ صنف‌ها شبانه‌روزی:",
-    co: ["امریکا", "آلمان", "عربستان", "دبی", "سویدن", "پاکستان", "قطر"],
+    co: ["امریکا", "آلمان", "عربستان", "دبی", "سویدن", "پاکستان", "قطر", "ترکیه"],
     ga_t: "اطلاعیه‌ها",
     ga_p: "آخرین اطلاعیه‌ها و صنف‌های جدید معهد.",
     zoom: "مشاهدهٔ اطلاعیه",
@@ -551,7 +554,7 @@ const T = {
     lvb: ["تمهیدي", "مبتدي", "منځنۍ", "پرمختللې", "بشپړ", "محاوره"],
     on_t: "آنلاین درسونه",
     on_p: "آنلاین خدمات په لاندې هېوادونو کې فعال دي؛ صنفونه ۲۴ ساعته:",
-    co: ["امریکا", "آلمان", "سعودي عربستان", "دوبی", "سویډن", "پاکستان", "قطر"],
+    co: ["امریکا", "آلمان", "سعودي عربستان", "دوبی", "سویډن", "پاکستان", "قطر", "ترکیه"],
     ga_t: "اعلانونه",
     ga_p: "د انستیتوت وروستي اعلانونه او نوي صنفونه.",
     zoom: "اعلان کتل",
@@ -609,7 +612,7 @@ const T = {
     lvb: ["Introductory", "Beginner", "Intermediate", "Advanced", "Complete", "Conversation"],
     on_t: "Online lessons",
     on_p: "Online classes are active in these countries, available around the clock:",
-    co: ["USA", "Germany", "Saudi Arabia", "Dubai", "Sweden", "Pakistan", "Qatar"],
+    co: ["USA", "Germany", "Saudi Arabia", "Dubai", "Sweden", "Pakistan", "Qatar", "Turkey"],
     ga_t: "Announcements",
     ga_p: "Latest announcements and new classes.",
     zoom: "View Poster",
@@ -739,7 +742,7 @@ function render() {
     )
   ).join("");
   $("#pd").innerHTML = t.pd.map((p, i) => `<div><i class="fa-solid fa-${["scale-balanced", "chalkboard-user", "earth-asia", "lightbulb"][i]}"></i>${p}</div>`).join("");
-  $("#countries").innerHTML = t.co.map(c => `<span><i class="fa-solid fa-location-dot"></i>${c}</span>`).join("");
+  $("#countries").innerHTML = t.co.map(c => `<div class="cty"><i class="fa-solid fa-location-dot"></i><span>${c}</span></div>`).join("");
 
   $("#ann").innerHTML = (D.ann || []).map((s, idx) =>
     `<a href="${s}" data-idx="${idx}"><img src="${s}" alt="${t.ga_t} ${idx + 1}" loading="lazy"><div class="ann-ov"><span><i class="fa-solid fa-magnifying-glass-plus"></i>${t.zoom}</span></div></a>`
