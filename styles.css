@@ -1018,3 +1018,11 @@ html[dir="ltr"] .ql a::before { content: "\f105"; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .rv { opacity: 1 !important; translate: none !important; }
 }
+
+/* Vision & mission, closing message */
+.c2 { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 700px) { .c2 { grid-template-columns: 1fr; } }
+.ab2 { max-width: 860px; margin: 22px auto 0; text-align: center; }
+.msg { margin-top: 22px; }
+.msg p { line-height: 2; }
+.msg .sig { margin-top: 18px; font-weight: 700; }
